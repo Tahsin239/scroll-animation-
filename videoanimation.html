@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Scroll Video</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      overflow-x:hidden;
+      font-family:Arial,sans-serif;
+      background:#000;
+    }
+
+
+
+    .cinematic-wrapper{
+      position:relative;
+      height:200vh;
+    }
+
+    
+
+    .stage{
+      position:sticky;
+      top:0;
+      width:100%;
+      height:100vh;
+      overflow:hidden;
+      background:#000;
+    }
+
+    
+
+    .text-wrap{
+      position:absolute;
+      top:50%;
+      left:50%;
+
+      transform:translate(-50%,-50%);
+
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:20px;
+
+      z-index:2;
+      pointer-events:none;
+    }
+
+    .heading{
+      color:#fff;
+      white-space:nowrap;
+
+      transition:
+        transform .8s ease,
+        opacity .8s ease;
+    }
+
+    .h1{
+      font-size:5vw;
+      font-weight:700;
+    }
+
+    .h2{
+      font-size:2vw;
+      opacity:.8;
+    }
+
+    /* VIDEO */
+
+    .media{
+      position:absolute;
+
+      top:50%;
+      left:50%;
+
+      width:40%;
+      height:40%;
+
+      overflow:hidden;
+
+      opacity:0;
+
+      transform:
+        translate(-50%,-50%)
+        scale(.2);
+
+      transition:
+        width 1s ease,
+        height 1s ease,
+        transform 1s ease,
+        opacity .8s ease;
+    }
+
+    .media video{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+
+
+    .stage.phase-1 .h1{
+      transform:translateY(-300px);
+      opacity:0;
+    }
+
+    .stage.phase-1 .h2{
+      transform:translateY(300px);
+      opacity:0;
+    }
+
+    .stage.phase-1 .media{
+      width:70%;
+      height:70%;
+      opacity:1;
+
+      transform:
+        translate(-50%,-50%)
+        scale(.7);
+    }
+
+    
+
+    .stage.phase-2 .media{
+      width:100%;
+      height:100%;
+      opacity:1;
+
+      transform:
+        translate(-50%,-50%)
+        scale(1);
+    }
+
+    /* SPACER */
+
+    .spacer{
+      height:100vh;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      .h1{
+        font-size:11vw;
+      }
+
+      .h2{
+        font-size:5vw;
+      }
+
+      .stage.phase-1 .h1{
+        transform:translateY(-150px);
+      }
+
+      .stage.phase-1 .h2{
+        transform:translateY(150px);
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="cinematic-wrapper">
+
+  <div class="stage" id="stage">
+
+    <div class="text-wrap">
+
+      <div class="heading h1">Heading One</div>
+      <div class="heading h2">Heading Two</div>
+
+    </div>
+
+    <div class="media">
+      <video autoplay muted loop playsinline>
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+      </video>
+    </div>
+
+  </div>
+
+  <div class="spacer"></div>
+
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+  const stage = document.getElementById("stage");
+
+  window.addEventListener("scroll", function(){
+
+    const scrollY = window.scrollY;
+    const h = window.innerHeight;
+
+    /* RESET */
+    if(scrollY < h * 0.25){
+      stage.classList.remove("phase-1");
+      stage.classList.remove("phase-2");
+    }
+
+    /* TEXT OUT + VIDEO START GROW */
+    else if(scrollY < h * 0.65){
+      stage.classList.add("phase-1");
+      stage.classList.remove("phase-2");
+    }
+
+    /* FULL VIDEO */
+    else{
+      stage.classList.add("phase-1");
+      stage.classList.add("phase-2");
+    }
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
